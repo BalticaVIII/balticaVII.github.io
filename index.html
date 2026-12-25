@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный портал — Добро пожаловать</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 8px;
+      font-family: Verdana, Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      color: #111111;
+      background-color: #0b2447;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    a {
+      color: #0000cc;
+      text-decoration: underline;
+    }
+
+    a:visited {
+      color: #551a8b;
+    }
+
+    a:hover {
+      color: #cc0000;
+      background-color: #ffff99;
+    }
+
+    .wrapper {
+      width: 780px;
+      max-width: 100%;
+      margin: 0 auto;
+      background-color: #d4d0c8;
+      border: 3px outset #ffffff;
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+    }
+
+    /* Top utility bar */
+    .topbar {
+      background: linear-gradient(90deg, #003399, #3366cc, #003399);
+      color: #ffffff;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #001a4d;
+    }
+
+    /* Header banner */
+    .header {
+      background: linear-gradient(180deg, #1b4f9c 0%, #0d2b66 60%, #081a3d 100%);
+      color: #ffffff;
+      padding: 18px 20px;
+      border-bottom: 3px ridge #99bbee;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-title {
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin: 0;
+      color: #ffea00;
+      text-shadow: 2px 2px 0 #000000, 4px 4px 0 #cc3300;
+    }
+
+    .header-sub {
+      margin: 6px 0 0 0;
+      font-size: 12px;
+      color: #b8dcff;
+      font-weight: bold;
+    }
+
+    .header-badge {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      background: #ffcc00;
+      color: #000000;
+      border: 2px outset #ffffff;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: bold;
+      transform: rotate(6deg);
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    /* Marquee bar */
+    .marquee-bar {
+      background-color: #000000;
+      color: #00ff66;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 8px;
+      border-top: 2px inset #666666;
+      border-bottom: 2px inset #666666;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 18s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Main table-like layout */
+    .layout {
+      display: table;
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 8px;
+    }
+
+    .sidebar {
+      display: table-cell;
+      width: 185px;
+      vertical-align: top;
+    }
+
+    .content {
+      display: table-cell;
+      vertical-align: top;
+    }
+
+    /* Classic windows / panels */
+    .panel {
+      background-color: #f4f3ef;
+      border: 2px inset #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      background: linear-gradient(90deg, #0a246a, #3a6ea5);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 7px;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid #000000;
+    }
+
+    .panel-body {
+      padding: 8px;
+      line-height: 1.45;
+    }
+
+    /* Navigation buttons */
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list li {
+      margin-bottom: 4px;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 4px 6px;
+      background-color: #d4d0c8;
+      border: 2px outset #ffffff;
+      color: #000000;
+      font-weight: bold;
+      font-size: 11px;
+      text-decoration: none;
+    }
+
+    .nav-list a:hover {
+      background-color: #ffea99;
+      color: #990000;
+      border-style: inset;
+    }
+
+    .nav-list a::before {
+      content: "► ";
+      color: #003399;
+    }
+
+    /* Counter */
+    .counter {
+      display: inline-block;
+      background-color: #000000;
+      color: #33ff33;
+      font-family: "Courier New", monospace;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      padding: 3px 8px;
+      border: 2px inset #808080;
+    }
+
+    /* Welcome box */
+    .welcome-box {
+      background-color: #ffffe1;
+      border: 2px dashed #cc6600;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-box h2 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      color: #cc0000;
+    }
+
+    /* News table */
+    .news-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .news-table th,
+    .news-table td {
+      border: 1px solid #999999;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .news-table th {
+      background-color: #c6d4e1;
+      color: #002255;
+    }
+
+    .tag-new {
+      display: inline-block;
+      background-color: #ff0000;
+      color: #ffff00;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border: 1px solid #000000;
+      animation: blink 1.2s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.25; }
+    }
+
+    /* Classic button */
+    .btn-90s {
+      background-color: #d4d0c8;
+      border: 2px outset #ffffff;
+      padding: 3px 10px;
+      font-family: Verdana, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-90s:active {
+      border-style: inset;
+    }
+
+    /* Year selector tabs */
+    .year-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 8px;
+      padding: 4px 6px;
+      background-color: #dcd8cf;
+      border: 1px inset #ffffff;
+      font-size: 11px;
+    }
+
+    .year-btn {
+      background-color: #d4d0c8;
+      border: 2px outset #ffffff;
+      padding: 2px 8px;
+      font-family: Verdana, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: #000000;
+      cursor: pointer;
+    }
+
+    .year-btn:hover {
+      background-color: #ffea99;
+      color: #990000;
+    }
+
+    .year-btn.active {
+      background-color: #0a246a;
+      color: #ffea00;
+      border-style: inset;
+    }
+
+    /* Mini badges */
+    .badge-row {
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .mini-badge {
+      display: inline-block;
+      width: 88px;
+      height: 31px;
+      line-height: 27px;
+      text-align: center;
+      font-size: 9px;
+      font-weight: bold;
+      border: 2px outset #ffffff;
+      margin: 2px;
+      font-family: Arial, sans-serif;
+    }
+
+    .b-html { background: #ff6600; color: #ffffff; }
+    .b-res  { background: #003399; color: #ffff00; }
+    .b-cool { background: #006600; color: #ccffcc; }
+
+    /* Under construction strip */
+    .construction {
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffcc00,
+        #ffcc00 10px,
+        #222222 10px,
+        #222222 20px
+      );
+      padding: 4px;
+      margin-top: 8px;
+      border: 1px solid #000000;
+    }
+
+    .construction-inner {
+      background: #ffffe1;
+      text-align: center;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #c0bcb4;
+      border-top: 2px groove #ffffff;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: #222222;
+    }
+
+    @media (max-width: 640px) {
+      .layout, .sidebar, .content {
+        display: block;
+        width: 100%;
+      }
+      .header-badge {
+        position: static;
+        display: inline-block;
+        margin-top: 8px;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Top bar -->
+    <div class="topbar">
+      <span>★ Сайт в сети с июля 1999 г.</span>
+      <span>Сегодня: 25.12.2004 | 800×600</span>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+      <h1 class="header-title">ЛИЧНЫЙ ПОРТАЛ</h1>
+      <p class="header-sub">&gt;&gt; Домашняя страничка. В сети с июля 1999 года &lt;&lt;</p>
+      <div class="header-badge">EST. 1999</div>
+    </div>
+
+    <!-- Scrolling marquee -->
+    <div class="marquee-bar">
+      <span class="marquee-text">
+        *** Добро пожаловать на «Личный портал»! *** Новости обновлены 25 декабря 2004 г. *** Сайт в сети с июля 1999 года *** Не забудь добавить в «Избранное»! ***
+      </span>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="layout">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-title">:: МЕНЮ ::</div>
+          <div class="panel-body">
+            <ul class="nav-list">
+              <li><a href="#home">Главная</a></li>
+              <li><a href="#news">Новости</a></li>
+              <li><a href="#about">О проекте</a></li>
+              <li><a href="#files">Файлы / Ссылки</a></li>
+              <li><a href="#guestbook">Гостевая книга</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">:: СЧЁТЧИК ::</div>
+          <div class="panel-body" style="text-align: center;">
+            <div>Вы посетитель №</div>
+            <div style="margin: 6px 0;">
+              <span class="counter" id="hitCounter">001337</span>
+            </div>
+            <div style="font-size: 10px; color: #555555;">с июля 1999 г.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">:: МИНИ-ОПРОС ::</div>
+          <div class="panel-body">
+            <div style="font-weight: bold; margin-bottom: 5px;">Как тебе сайт?</div>
+            <form id="pollForm">
+              <label><input type="radio" name="vote" value="Класс!" checked> Класс!</label><br>
+              <label><input type="radio" name="vote" value="Нормально"> Нормально</label><br>
+              <label><input type="radio" name="vote" value="Так себе"> Так себе</label><br>
+              <div style="margin-top: 6px; text-align: center;">
+                <button type="submit" class="btn-90s">Голосовать</button>
+              </div>
+            </form>
+            <div id="pollResult" style="margin-top: 6px; font-size: 10px; color: #006600; font-weight: bold;"></div>
+          </div>
+        </div>
+
+        <div class="badge-row">
+          <span class="mini-badge b-html">HTML 4.01</span>
+          <span class="mini-badge b-res">800×600 OK</span>
+          <span class="mini-badge b-cool">WEB 1.0</span>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="panel" id="home">
+          <div class="panel-title">:: ДОБРО ПОЖАЛОВАТЬ ::</div>
+          <div class="panel-body">
+            <div class="welcome-box">
+              <h2>Привет, путник сети! <span class="tag-new">NEW!</span></h2>
+              <p style="margin: 0;">
+                Добро пожаловать на мою домашнюю страничку! Веду её с июля 1999 года.
+                Здесь — свежие новости со всего мира, ссылки, гостевая книга и всякие полезности.
+                Заходи почаще и добавь сайт в «Избранное»!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="news">
+          <div class="panel-title" id="newsTitle">:: ЛЕНТА НОВОСТЕЙ :: 2004 ГОД ::</div>
+          <div class="panel-body">
+            <div class="year-bar">
+              <span style="font-weight: bold; margin-right: 4px;">Год:</span>
+              <button type="button" class="year-btn active" data-year="2004">2004</button>
+              <button type="button" class="year-btn" data-year="2003">2003</button>
+              <button type="button" class="year-btn" data-year="2002">2002</button>
+              <button type="button" class="year-btn" data-year="2001">2001</button>
+              <button type="button" class="year-btn" data-year="2000">2000</button>
+              <button type="button" class="year-btn" data-year="1999">1999</button>
+            </div>
+            <table class="news-table" id="newsTable">
+              <thead>
+                <tr>
+                  <th style="width: 86px;">Дата</th>
+                  <th>Событие</th>
+                </tr>
+              </thead>
+              <tbody id="newsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">:: АРХИВ :: НОЯБРЬ 2004 ::</div>
+          <div class="panel-body">
+            <table class="news-table">
+              <tr>
+                <td style="width: 86px;"><b>23.11.2004</b></td>
+                <td>В продажу поступила многопользовательская игра World of Warcraft.</td>
+              </tr>
+              <tr>
+                <td><b>16.11.2004</b></td>
+                <td>Состоялся релиз Half-Life 2.</td>
+              </tr>
+              <tr>
+                <td><b>11.11.2004</b></td>
+                <td>В Париже умер Ясир Арафат.</td>
+              </tr>
+              <tr>
+                <td><b>09.11.2004</b></td>
+                <td>Вышла первая полноценная версия браузера Mozilla Firefox — 1.0.</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel" id="files">
+          <div class="panel-title">:: ФАЙЛЫ И ССЫЛКИ ::</div>
+          <div class="panel-body">
+            <p style="margin-top: 0;">Полезные (и не очень) ссылки, отобранные администрацией портала:</p>
+            <table class="news-table">
+              <tr>
+                <th style="width: 170px;">Название</th>
+                <th>Описание</th>
+              </tr>
+              <tr>
+                <td><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer"><b>► Конкурс Apple: розыгрыш iPhone</b></a></td>
+                <td>Официальная страница акции и условия получения смартфона от организатора.</td>
+              </tr>
+              <tr>
+                <td><a href="https://youtu.be/lFj-UxmFQlM?si=GmL0Rydr3a_M3jhe" target="_blank" rel="noopener noreferrer"><b>► Горячая линия: жалобы и обращения</b></a></td>
+                <td>Официальный канал связи для жалоб, предложений и срочных вопросов.</td>
+              </tr>
+              <tr>
+                <td><a href="https://youtu.be/OAQprDBMhW0?si=ilzuBx7h2U3A0mGt" target="_blank" rel="noopener noreferrer"><b>► Алабуга Политех</b></a></td>
+                <td>Образовательный центр ОЭЗ «Алабуга» (polytech.alabuga.ru).</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel" id="about">
+          <div class="panel-title">:: О ПРОЕКТЕ / ГОСТЕВАЯ ::</div>
+          <div class="panel-body">
+            <p style="margin-top: 0;">
+              «Личный портал» — домашняя страничка, которая существует в сети с июля 1999 года.
+              Здесь — заметки, ссылки на интересные сайты, файлы, новости и гостевая книга.
+            </p>
+            <div class="construction">
+              <div class="construction-inner">
+                ⚠ РАЗДЕЛ В РАЗРАБОТКЕ (UNDER CONSTRUCTION) ⚠
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div>© 1999–2004 «Личный портал» | Сделано в классическом стиле</div>
+      <div style="margin-top: 4px;">
+        <a href="#home">Наверх ▲</a> | <a href="#news">Новости</a> | <a href="#about">О проекте</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('pollForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var chosen = document.querySelector('input[name="vote"]:checked');
+      if (chosen) {
+        document.getElementById('pollResult').textContent = 'Голос учтён: «' + chosen.value + '»';
+      }
+    });
+
+    var newsArchive = {
+      '2004': [
+        { date: '25.12.2004', isNew: true, text: '<b>Космос:</b> зонд «Гюйгенс» отделился от станции «Кассини» и взял курс на Титан. Спуск в атмосферу спутника Сатурна намечен на 14 января 2005 года.' },
+        { date: '22.12.2004', text: '<b>Россия:</b> «Роснефть» купила «Байкалфинансгруп» — компанию, выигравшую 19 декабря аукцион по продаже 76,79% акций «Юганскнефтегаза» (260,8 млрд руб.).' },
+        { date: '21.12.2004', text: '<b>Ирак:</b> смертник взорвал себя в столовой базы Марез под Мосулом — погибли 22 человека, 69 ранены.' },
+        { date: '19.12.2004', text: '<b>Мир:</b> «Человеком года» по версии журнала Time во второй раз стал Джордж Буш.' },
+        { date: '17.12.2004', text: '<b>Европа:</b> саммит ЕС в Брюсселе согласился начать переговоры с Турцией о вступлении — старт 3 октября 2005 года.' },
+        { date: '14.12.2004', text: '<b>Франция:</b> Жак Ширак торжественно открыл виадук Мийо — самый высокий мост в мире (343 м). Для автомобилей он откроется 16 декабря.' },
+        { date: '12.12.2004', text: '<b>Техно:</b> в Японии стартовали продажи портативной консоли Sony PSP по 19 800 иен — за первый день продано более 200 000 штук.' },
+        { date: '08.12.2004', text: '<b>Музыка:</b> на концерте в Колумбусе (США) застрелен гитарист Даймбэг Даррелл (ex-Pantera, Damageplan). Погибли ещё три человека.' },
+        { date: '07.12.2004', text: '<b>Афганистан:</b> Хамид Карзай принёс присягу как первый всенародно избранный президент страны.' },
+        { date: '03.12.2004', text: '<b>Украина:</b> Верховный суд отменил итоги второго тура выборов и назначил переголосование на 26 декабря.' }
+      ],
+      '2003': [
+        { date: '13.12.2003', text: '<b>Ирак:</b> американские военные задержали бывшего президента Ирака Саддама Хусейна в районе Тикрита.' },
+        { date: '24.10.2003', text: '<b>Авиация:</b> сверхзвуковой пассажирский самолёт «Конкорд» совершил свой последний коммерческий рейс.' },
+        { date: '15.10.2003', text: '<b>Космос:</b> Китай впервые в истории отправил человека в космос — Ян Ливэй на корабле «Шэньчжоу-5».' },
+        { date: '11.09.2003', text: '<b>Интернет:</b> состоялся официальный запуск платформы Steam компании Valve.' },
+        { date: '14.08.2003', text: '<b>Мир:</b> масштабное отключение электроэнергии на северо-востоке США и в Канаде оставило без света около 50 млн человек.' },
+        { date: '01.02.2003', text: '<b>Космос:</b> при возвращении на Землю потерпел катастрофу американский шаттл «Колумбия», погибли 7 астронавтов.' }
+      ],
+      '2002': [
+        { date: '23.10.2002', text: '<b>Россия:</b> захват заложников на Дубровке в Москве во время мюзикла «Норд-Ост».' },
+        { date: '02.07.2002', text: '<b>Европа:</b> над Боденским озером столкнулись пассажирский Ту-154 и грузовой Boeing 757.' },
+        { date: '30.06.2002', text: '<b>Спорт:</b> сборная Бразилии выиграла чемпионат мира по футболу 2002 года, обыграв в финале Германию (2:0).' },
+        { date: '31.05.2002', text: '<b>Спорт:</b> в Южной Корее и Японии стартовал XVII чемпионат мира по футболу.' },
+        { date: '20.05.2002', text: '<b>Мир:</b> Восточный Тимор официально провозгласил независимость.' },
+        { date: '01.01.2002', text: '<b>Европа:</b> в 12 странах Евросоюза введены в наличное обращение банкноты и монеты евро.' }
+      ],
+      '2001': [
+        { date: '02.12.2001', text: '<b>Экономика:</b> американская энергетическая корпорация Enron объявила о крупнейшем в истории США банкротстве.' },
+        { date: '15.11.2001', text: '<b>Игры:</b> в Северной Америке стартовали продажи первой игровой консоли Microsoft Xbox.' },
+        { date: '25.10.2001', text: '<b>Техно:</b> Microsoft официально выпустила операционную систему Windows XP.' },
+        { date: '23.10.2001', text: '<b>Техно:</b> компания Apple представила портативный плеер iPod.' },
+        { date: '11.09.2001', text: '<b>Мир:</b> серия террористических атак в Нью-Йорке и Вашингтоне; разрушены башни-близнецы Всемирного торгового центра.' },
+        { date: '23.03.2001', text: '<b>Космос:</b> российская орбитальная станция «Мир» сведена с орбиты и затоплена в Тихом океане.' },
+        { date: '15.01.2001', text: '<b>Интернет:</b> запущена свободная онлайн-энциклопедия «Википедия».' }
+      ],
+      '2000': [
+        { date: '02.11.2000', text: '<b>Космос:</b> первый основной экипаж (Уильям Шеперд, Юрий Гидзенко и Сергей Крикалёв) прибыл на Международную космическую станцию.' },
+        { date: '15.09.2000', text: '<b>Спорт:</b> в Сиднее открылись XXVII летние Олимпийские игры.' },
+        { date: '14.09.2000', text: '<b>Техно:</b> Microsoft выпустила операционную систему Windows Me (Millennium Edition).' },
+        { date: '12.08.2000', text: '<b>Россия:</b> в Баренцевом море потерпела катастрофу атомная подводная лодка «Курск».' },
+        { date: '07.05.2000', text: '<b>Россия:</b> состоялась инаугурация президента РФ Владимира Путина.' },
+        { date: '04.03.2000', text: '<b>Игры:</b> в Японии поступила в продажу игровая консоль Sony PlayStation 2.' },
+        { date: '17.02.2000', text: '<b>Техно:</b> вышла операционная система Windows 2000.' }
+      ],
+      '1999': [
+        { date: '31.12.1999', text: '<b>Россия:</b> Борис Ельцин объявил об отставке с поста президента РФ. Исполняющим обязанности назначен Владимир Путин.' },
+        { date: '19.12.1999', text: '<b>Россия:</b> прошли выборы в Государственную думу III созыва.' },
+        { date: '12.10.1999', text: '<b>Мир:</b> по оценке ООН, население Земли достигло отметки в 6 миллиардов человек.' },
+        { date: '11.08.1999', text: '<b>Космос:</b> состоялось полное солнечное затмение, видимое в Европе и Азии — последнее в XX веке.' },
+        { date: '16.07.1999', text: '<b>Сайт:</b> открылась первая версия «Личного портала»! Добро пожаловать в сеть!' }
+      ]
+    };
+
+    function renderNews(year) {
+      var items = newsArchive[year] || [];
+      var tbody = document.getElementById('newsBody');
+      var title = document.getElementById('newsTitle');
+      title.textContent = ':: ЛЕНТА НОВОСТЕЙ :: ' + year + ' ГОД' + (year === '2004' ? ' (до 25.12.2004)' : '') + ' ::';
+      tbody.innerHTML = '';
+      items.forEach(function (item) {
+        var tr = document.createElement('tr');
+        var tdDate = document.createElement('td');
+        tdDate.innerHTML = '<b>' + item.date + '</b>';
+        var tdText = document.createElement('td');
+        tdText.innerHTML = (item.isNew ? '<span class="tag-new">NEW!</span> ' : '') + item.text;
+        tr.appendChild(tdDate);
+        tr.appendChild(tdText);
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.querySelectorAll('.year-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.year-btn').forEach(function (b) {
+          b.classList.remove('active');
+        });
+        btn.classList.add('active');
+        renderNews(btn.getAttribute('data-year'));
+      });
+    });
+
+    renderNews('2004');
+  </script>
+</body>
+</html>
